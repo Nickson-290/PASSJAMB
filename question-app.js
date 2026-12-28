@@ -7,8 +7,8 @@
   const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const subjects = () => [...new Set(bank.map(q => q.subject))].sort();
   function stopClock(){ if(clock){clearInterval(clock);clock=null;} }
-  function selectPool(exam,subject,difficulty){
-    return bank.filter(q => (!exam || q.exam.includes(exam)) && (!subject || q.subject===subject) && (!difficulty || q.difficulty===difficulty));
+  function selectPool(exam,subject,difficulty,level){
+    return bank.filter(q => (!exam || q.exam.includes(exam)) && (!subject || q.subject===subject) && (!difficulty || q.difficulty===difficulty) && (!level || q.level===level));
   }
   function filtersView(isCbt){
     const examOpts=examNames.map(x=>'<option>'+x+'</option>').join('');
@@ -19,7 +19,8 @@
       '<div class="form-grid">'+
       '<div class="field"><label>Exam</label><select id="qbExam"><option value="">All supported exams</option>'+examOpts+'</select></div>'+
       '<div class="field"><label>Subject</label><select id="qbSubject"><option value="">All subjects</option>'+subjectOpts+'</select></div>'+
-      '<div class="field"><label>Difficulty</label><select id="qbDifficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>'+
+      '<div class="field"><label>Difficulty</label><select id="qbDifficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+      <div class="field"><label>Class level</label><select id="qbLevel"><option value="">All classes</option><option>SS1</option><option>SS2</option><option>SS3</option></select></div>'+
       '<div class="field"><label>Question count</label><select id="qbCount"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">All matching questions</option></select></div></div>'+
       '<div class="feedback">Content note: These are original PASSJAMB practice items written for learning and product testing. They are not copied from, or represented as, official JAMB, WAEC, NECO or other past papers.</div>'+
       '<button class="primary full" id="qbStart">'+(isCbt?'Start timed CBT':'Start practice')+' →</button>'+
@@ -29,8 +30,8 @@
     stopClock();mode=isCbt?'cbt':'practice';
     document.getElementById('app').innerHTML='<section class="app-view wrap"><div class="app-panel">'+filtersView(isCbt)+'</div></section>';
     document.getElementById('qbStart').onclick=()=>{
-      const exam=document.getElementById('qbExam').value, subject=document.getElementById('qbSubject').value, difficulty=document.getElementById('qbDifficulty').value;
-      let found=selectPool(exam,subject,difficulty);
+      const exam=document.getElementById('qbExam').value, subject=document.getElementById('qbSubject').value, difficulty=document.getElementById('qbDifficulty').value, level=document.getElementById('qbLevel').value;
+      let found=selectPool(exam,subject,difficulty,level);
       if(!found.length){window.notify ? window.notify('No questions match those filters. Try another selection.') : alert('No questions match those filters.');return;}
       found=[...found].sort(()=>Math.random()-.5);
       const count=document.getElementById('qbCount').value;
