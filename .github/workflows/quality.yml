@@ -19,3 +19,7 @@ jobs:
           node --check app.js
           node --check questions.js
           node --check question-app.js
+          node --check passjamb-config.js
+          node --check learning-hub.js
+          node --check ai-teacher.js
+          node --check auth-otp.js
