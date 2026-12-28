@@ -37,5 +37,8 @@ The included question bank contains original, newly written practice questions a
 6. Confirm legal/business requirements, prices and payment provider before enabling subscriptions.
 7. Configure Netlify public visitor access, connect the GitHub repository and verify the production deployment.
 
+## Automated checks
+A GitHub Actions workflow runs the question-bank data validation and JavaScript syntax checks on pushes and pull requests to `main`. The same question-bank check can be run locally with `node scripts/validate-question-bank.cjs`.
+
 ## Deployment
 This is currently a static prototype. Netlify can host the front end, but it does not become a complete production exam platform until the backend, verified content and operational checks above are implemented.
