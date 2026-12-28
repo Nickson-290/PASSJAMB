@@ -1,0 +1,21 @@
+name: PASSJAMB quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  question-bank-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate question bank
+        run: node scripts/validate-question-bank.cjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check questions.js
+          node --check question-app.js
