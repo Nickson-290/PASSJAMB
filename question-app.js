@@ -60,14 +60,13 @@
       '<p class="muted">'+esc(q.exam.join(' · '))+'<br>'+esc(q.subject)+' · '+esc(q.topic)+' · '+esc(q.level)+' · '+esc(q.difficulty)+'</p>'+
       '<div class="progress"><i style="width:'+((position+1)/pool.length*100)+'%"></i></div>'+
       '<div class="qb-layout"><div><p class="muted">Question '+(position+1)+' of '+pool.length+' · '+answered+' answered</p>'+
-      '<p class="question">'+esc(q.q)+'</p><div id="qbOptions">'+q.options.map((option,i)=>'<button class="answer '+(chosen===i?'selected':'')+'" data-option="'+i+'" '+(isDone?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(option)+'</button>').join('')+'</div>'+
+      '<p class="question">'+esc(q.q)+'</p><div id="qbOptions">'+q.options.map((option,i)=>'<button class="answer '+(chosen===i?'selected':'')+'" data-option="'+i+'" '+(mode==='practice'&&isDone?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(option)+'</button>').join('')+'</div>'+
       (mode==='practice'&&isDone?'<div class="feedback"><b>'+(chosen===q.answer?'Correct.':'Review this one.')+'</b> '+esc(q.explanation)+'</div>':'')+
       '<div class="qb-controls"><button class="secondary" id="qbPrev" '+(position===0?'disabled':'')+'>← Previous</button><button class="secondary" id="qbFlag">'+(flagged[position]?'Unflag':'Flag for review')+'</button><button class="primary" id="qbNext">'+(position===pool.length-1?'Finish':'Next →')+'</button></div></div>'+
       '<aside class="qb-palette"><b>Question navigator</b><div class="palette-grid">'+nav+'</div><small>Blue = current · Green = answered · Amber = flagged</small><button class="secondary full" id="qbSubmit">Submit session</button></aside></div>'+
       '<p class="muted">Practice questions are original study content, not official examination past questions.</p></div></section>';
     document.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{
       if(mode==='practice'&&answers[position]!==undefined)return;
-      if(mode==='cbt'&&answers[position]!==undefined)return;
       answers[position]=Number(button.dataset.option);
       if(mode==='practice')renderQuestion();else renderQuestion();
     });
