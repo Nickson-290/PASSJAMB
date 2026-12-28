@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync('questions.js', 'utf8'), sandbox);
 const questions = sandbox.window.PASSJAMB_QUESTIONS;
-assert.ok(Array.isArray(questions) && questions.length >= 30, 'Question bank should contain at least 30 items');
+assert.ok(Array.isArray(questions) && questions.length >= 60, 'Question bank should contain at least 60 items');
 const ids = new Set();
 for (const q of questions) {
   assert.ok(q.id && !ids.has(q.id), 'Every question must have a unique ID'); ids.add(q.id);
