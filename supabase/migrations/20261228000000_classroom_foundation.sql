@@ -40,7 +40,7 @@ on public.classroom_questions for select to authenticated
 using (student_id = (select auth.uid()) or exists (select 1 from public.classroom_teachers t where t.user_id = (select auth.uid()) and t.active));
 create policy "Students can submit their own questions"
 on public.classroom_questions for insert to authenticated
-with check (student_id = (select auth.uid()));
+with check (student_id = (select auth.uid()) and status = 'open');
 create policy "Teachers can update question status"
 on public.classroom_questions for update to authenticated
 using (exists (select 1 from public.classroom_teachers t where t.user_id = (select auth.uid()) and t.active))
@@ -62,7 +62,8 @@ create policy "Teachers can manage their announcements"
 on public.teacher_announcements for all to authenticated
 using (teacher_id = (select auth.uid()) and exists (select 1 from public.classroom_teachers t where t.user_id = (select auth.uid()) and t.active))
 with check (teacher_id = (select auth.uid()) and exists (select 1 from public.classroom_teachers t where t.user_id = (select auth.uid()) and t.active));
-grant select, insert, update on public.classroom_questions to authenticated;
+grant select, insert on public.classroom_questions to authenticated;
+grant update (status) on public.classroom_questions to authenticated;
 grant select, insert on public.classroom_replies to authenticated;
 grant select on public.classroom_teachers, public.teacher_announcements to authenticated;
 grant insert, update, delete on public.teacher_announcements to authenticated;
