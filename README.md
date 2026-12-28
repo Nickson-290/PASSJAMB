@@ -17,7 +17,7 @@ Open `index.html` in a browser, or serve this folder with any static web server.
 - AI Tutor placeholder that does not pretend to be a live AI service.
 
 ## Question bank content status
-The included question bank contains original, newly written practice questions across Mathematics, English Language, Biology, Chemistry, Physics, Economics, Government, Accounting, Literature in English, Geography, Civic Education, Agricultural Science and Further Mathematics. Questions are tagged with relevant exam pathways, subject, topic, class level and difficulty.
+The included question bank currently contains 70 original, newly written practice questions across Mathematics, English Language, Biology, Chemistry, Physics, Economics, Government, Accounting, Literature in English, Geography, Civic Education, Agricultural Science and Further Mathematics. Questions are tagged with relevant exam pathways, subject, topic, class level and difficulty.
 
 **These are not official past questions and must not be advertised as official JAMB, WAEC, NECO, GCE, Post-UTME or NABTEB papers.** Some exam/subject combinations have limited sample coverage. A production library needs a substantially larger set, subject-expert review, syllabus mapping, answer verification, and licensed or otherwise authorised source material where past questions are used.
 
